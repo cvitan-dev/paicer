@@ -1,5 +1,8 @@
-// The app's settings. The test targets add their own ending to the ID.
+// The app ID of debug builds, so they install next to the TestFlight app.
+// Release builds use fit.paicer.app, set in the Xcode project for Xcode Cloud.
+// The test targets add their own ending to the ID.
 PRODUCT_BUNDLE_IDENTIFIER = fit.paicer.dev
+// Xcode Cloud replaces the build number, CURRENT_PROJECT_VERSION.
 MARKETING_VERSION = 0.1
 CURRENT_PROJECT_VERSION = 1
 
