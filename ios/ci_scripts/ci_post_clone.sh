@@ -5,7 +5,11 @@ set -e
 cd "$CI_PRIMARY_REPOSITORY_PATH"
 
 curl --proto '=https' --tlsv1.2 --retry 5 -sSfL -o /tmp/rustup.sh https://sh.rustup.rs
-sh /tmp/rustup.sh -y --profile minimal
+# Its own download can be cut off, and it does not try again.
+for attempt in 1 2 3; do
+    sh /tmp/rustup.sh -y --profile minimal && break
+    sleep 10
+done
 . "$HOME/.cargo/env"
 
 echo "DEVELOPMENT_TEAM = $CI_TEAM_ID" > ios/Local.xcconfig
