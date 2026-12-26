@@ -1,5 +1,5 @@
-// The app's settings. The test targets add their own ending to the ID.
-PRODUCT_BUNDLE_IDENTIFIER = fit.paicer.dev
+// The app's version. Xcode Cloud replaces the build number, CURRENT_PROJECT_VERSION.
+// The app ID is in the Xcode project, because Xcode Cloud only finds it there.
 MARKETING_VERSION = 0.1
 CURRENT_PROJECT_VERSION = 1
 

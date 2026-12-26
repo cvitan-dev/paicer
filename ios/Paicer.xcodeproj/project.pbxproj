@@ -358,6 +358,7 @@
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = fit.paicer.app;
 			};
 			name = Debug;
 		};
@@ -368,6 +369,7 @@
 				INFOPLIST_FILE = Info.plist;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = fit.paicer.app;
 			};
 			name = Release;
 		};
@@ -375,7 +377,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).tests";
+				PRODUCT_BUNDLE_IDENTIFIER = fit.paicer.app.tests;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Paicer.app/Paicer";
 			};
 			name = Debug;
@@ -384,7 +386,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).tests";
+				PRODUCT_BUNDLE_IDENTIFIER = fit.paicer.app.tests;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Paicer.app/Paicer";
 			};
 			name = Release;
@@ -392,7 +394,7 @@
 		A0000000000000000000004A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).uitests";
+				PRODUCT_BUNDLE_IDENTIFIER = fit.paicer.app.uitests;
 				TEST_TARGET_NAME = Paicer;
 			};
 			name = Debug;
@@ -400,7 +402,7 @@
 		A0000000000000000000004B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				PRODUCT_BUNDLE_IDENTIFIER = "$(inherited).uitests";
+				PRODUCT_BUNDLE_IDENTIFIER = fit.paicer.app.uitests;
 				TEST_TARGET_NAME = Paicer;
 			};
 			name = Release;

@@ -198,7 +198,9 @@ An outline that is turned down costs the athlete some of their ChatGPT usage.
 
 ### Building and testing it
 
-`Config.xcconfig` holds the app ID and version. Your own `Local.xcconfig`, which Git ignores, holds the Apple team ID needed to run on a phone: `DEVELOPMENT_TEAM = <your team ID>`. Run `scripts/build_swift.py` before opening the project in Xcode, and again after changing the core. With `--app` it also runs the app's quick tests in a simulator, and with `--taps` it taps through the app. GitHub does not run the tap tests, because they are slow and unreliable there, so run `--taps` before a release or a large change to the screens. The saved cases run inside the app too, so running `PaicerTests` on a phone checks the core there.
+`Config.xcconfig` holds the version, and the Xcode project the app ID, `fit.paicer.app`. Your own `Local.xcconfig`, which Git ignores, holds the Apple team ID needed to run on a phone: `DEVELOPMENT_TEAM = <your team ID>`. Run `scripts/build_swift.py` before opening the project in Xcode, and again after changing the core. With `--app` it also runs the app's quick tests in a simulator, and with `--taps` it taps through the app. GitHub does not run the tap tests, because they are slow and unreliable there, so run `--taps` before a release or a large change to the screens. The saved cases run inside the app too, so running `PaicerTests` on a phone checks the core there.
+
+Xcode Cloud builds the app for TestFlight and counts the builds itself, as in `0.1 (42)`. The workflow is set up in App Store Connect. The scripts it runs are in `ios/ci_scripts/`: `ci_post_clone.sh` installs Rust and builds the core, and `ci_post_xcodebuild.sh` shows testers the latest commit titles. `PrivacyInfo.xcprivacy` names the system functions for which Apple wants a reason, so update it when the app starts using another one.
 
 In debug builds, `-plan <example id>` and `-today <date>` start the app with that plan and day in temporary folders. `-answers <folder>` plays the answers in that folder instead of asking ChatGPT, `-connected yes` skips connecting, and `-slowly yes` lets you watch a plan being built.
 
