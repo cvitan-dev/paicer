@@ -230,14 +230,14 @@ final class CoachTests: XCTestCase {
     }
 
     /// ChatGPT's real answers from 24 December 2026, with a made-up athlete.
-    private var recording: URL {
-        URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appending(path: "Answers/10k")
+    /// The bundle carries it, because Xcode Cloud runs the tests without the checkout.
+    private func recording() throws -> URL {
+        try XCTUnwrap(Bundle(for: CoachTests.self).url(forResource: "10k", withExtension: nil))
     }
 
     func testARealConversation() async throws {
         let coach = Coach(
-            answers: RecordedAnswers(folder: recording), conversations: store, plans: plans,
+            answers: RecordedAnswers(folder: try recording()), conversations: store, plans: plans,
             today: { "2026-12-24" })
         await send("I want to run a 10K and get stronger", to: coach)
         XCTAssertTrue(coach.messages.last?.text.contains("race date") == true)
@@ -267,7 +267,7 @@ final class CoachTests: XCTestCase {
 
     func testTheWeeksOfARealPlanAppearOneByOne() async throws {
         var draft = "", seen: [Int] = []
-        let file = recording.appending(path: "11.sse")
+        let file = try recording().appending(path: "11.sse")
         for line in try String(contentsOf: file, encoding: .utf8).split(separator: "\n") {
             guard line.contains(#""type": "response.custom_tool_call_input.delta""#) else { continue }
             let event = try JSONSerialization.jsonObject(with: Data(line.dropFirst(6).utf8))
@@ -1249,10 +1249,8 @@ final class CoachTests: XCTestCase {
 
     /// The 10K of the recording, as Coach could have written it.
     private func short() throws -> String {
-        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
-        let file = folder.appending(path: "core/tests/recipes/10k.yaml")
-        return try String(contentsOf: file, encoding: .utf8)
+        let file = Bundle(for: CoachTests.self).url(forResource: "10k", withExtension: "yaml")
+        return try String(contentsOf: XCTUnwrap(file), encoding: .utf8)
     }
 
     private func saved() throws -> String {
