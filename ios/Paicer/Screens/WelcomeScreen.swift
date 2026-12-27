@@ -15,10 +15,8 @@ struct WelcomeScreen: View {
                 Image("Badge").resizable().frame(width: 60, height: 60)
                     .padding(.bottom, 8)
                     .accessibilityHidden(true)
-                Text("A training plan\nthat fits your week")
-                    .font(.largeTitle.bold())
-                    .tracking(-0.8)
-                    .accessibilityAddTraits(.isHeader)
+                Text("A training plan that fits your week")
+                    .modifier(PaicerTitle())
                 Text(
                     "Tell Coach your goal and the days you can train. Mix running, cycling, swimming and lifting, and adjust the plan each week."
                 )

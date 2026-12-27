@@ -14,11 +14,10 @@ struct WeekScreen: View {
         VStack(spacing: 0) {
             if let title {
                 Text(title)
-                    .font(.largeTitle.bold())
+                    .modifier(PaicerTitle())
                     .foregroundStyle(Color.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 16)
-                    .accessibilityAddTraits(.isHeader)
             }
             if let store {
                 let progress = WeekProgress(workouts: plan.weeks[week].workouts, ticks: store.history.ticks)

@@ -4,6 +4,16 @@ import XCTest
 @testable import Paicer
 
 final class LookTests: XCTestCase {
+    @MainActor
+    func testLargeTitleLoadsArchivoAndRespectsBoldText() throws {
+        for (weight, expected) in [(LegibilityWeight.regular, 680.0), (.bold, 780.0)] {
+            let font = PaicerTitle.font(size: 34, legibilityWeight: weight)
+            XCTAssertEqual(CTFontCopyFamilyName(font) as String, "Archivo")
+            let axes = try XCTUnwrap(CTFontCopyVariation(font) as? [Int: Double])
+            XCTAssertEqual(axes[0x77676874], expected)
+        }
+    }
+
     func testOptionalWorkoutsCountWithoutChangingTheGoal() throws {
         let workouts = try Example.all[1].load().weeks[1].workouts
         let ride = try XCTUnwrap(workouts.first(where: \.optional))
