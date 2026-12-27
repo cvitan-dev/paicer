@@ -29,7 +29,10 @@ def repo(tmp_path):
 
     git("init", "-q")
     (tmp_path / "old.py").write_text("removed = 1\n", encoding="utf-8")
+    (tmp_path / "removed.ttf").write_bytes(b"old\0font")
     git("add", "."), git("commit", "-qm", "base")
+    (tmp_path / "removed.ttf").unlink()
+    (tmp_path / "new image.png").write_bytes(b"new\0image")
     (tmp_path / "old.py").unlink()
     for name in (
         "src/a b.py",
@@ -57,7 +60,9 @@ def test_prepare_splits_the_diff_and_leaves_out_generated_files(repo):
     assert (review / "files.txt").read_text(encoding="utf-8").splitlines() == ["old.py", "src/a b.py"]
     assert "+new" in (review / "diffs/src/a b.py.diff").read_text(encoding="utf-8")
     assert "-removed = 1" in (review / "diffs/old.py.diff").read_text(encoding="utf-8")
-    assert len((review / "skipped.txt").read_text(encoding="utf-8").splitlines()) == 5
+    skipped = (review / "skipped.txt").read_text(encoding="utf-8").splitlines()
+    assert len(skipped) == 7
+    assert "new image.png" in skipped and "removed.ttf" in skipped
 
 
 @pytest.mark.parametrize(

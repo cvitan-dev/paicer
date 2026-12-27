@@ -28,14 +28,17 @@ def git(*args):
     ).stdout
 
 
-def changed(base, *patterns):
-    names = git("diff", "-z", "--name-only", "--no-renames", base, "HEAD", "--", *patterns)
+def changed(base):
+    names = git("diff", "-z", "--name-only", "--no-renames", base, "HEAD")
     return [name for name in names.split("\0") if name]
 
 
 def prepare(base):
     everything = changed(base)
-    files = changed(base, ".", *(f":(exclude,glob){p}" for p in SKIPPED))
+    patterns = [f":(exclude,glob){p}" for p in SKIPPED]
+    stats = git("diff", "-z", "--numstat", "--no-renames", base, "HEAD", "--", ".", *patterns)
+    # Git reports two dashes for binary files, whose diffs contain no readable lines.
+    files = [row.split("\t", 2)[2] for row in stats.split("\0") if row and not row.startswith("-\t-\t")]
     (OUT / "diffs").mkdir(parents=True)
     (OUT / ".gitignore").write_text("*\n")
     for name in files:
@@ -45,7 +48,7 @@ def prepare(base):
     (OUT / "files.txt").write_text("".join(f"{name}\n" for name in files))
     skipped = sorted(set(everything) - set(files))
     (OUT / "skipped.txt").write_text("".join(f"{name}\n" for name in skipped))
-    print(f"{len(files)} files to review, {len(skipped)} generated or sample files left out")
+    print(f"{len(files)} files to review, {len(skipped)} binary, generated or sample files left out")
 
 
 def check(result):
