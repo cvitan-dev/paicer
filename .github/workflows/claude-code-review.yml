@@ -3,12 +3,6 @@ name: Claude Code Review
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review, reopened]
-    # Same documentation and website paths as the Test workflow.
-    paths-ignore:
-      - "docs/**"
-      - "site/**"
-      - "README.md"
-      - "CHANGELOG.md"
 
 # A new push replaces a review still running on the previous commit.
 concurrency:
@@ -16,31 +10,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # One review and one re-review per pull request. Every review ends with a
-  # comment, so two comments from Claude mean the limit is reached. To get
-  # another look after that, mention @claude in a comment.
-  # Dependabot's pull requests are left to the tests.
-  limit:
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: read
-    outputs:
-      reviews: ${{ steps.count.outputs.reviews }}
-    steps:
-      - id: count
-        env:
-          GH_TOKEN: ${{ github.token }}
-          COMMENTS: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments
-        run: |
-          ids=$(gh api --paginate "$COMMENTS" --jq '.[] | select(.user.login == "claude[bot]") | .id')
-          reviews=$(printf '%s' "$ids" | grep -c . || true)
-          echo "Claude has commented $reviews times"
-          echo "reviews=$reviews" >> "$GITHUB_OUTPUT"
-
+  # Required on main. Keep this job running for intentional skips, too.
   claude-review:
-    needs: limit
-    if: fromJSON(needs.limit.outputs.reviews) < 2
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -56,14 +27,47 @@ jobs:
           # The merge commit and its parents. HEAD^1 is the base branch.
           fetch-depth: 2
 
+      # One review and one re-review per PR. As before, count Claude's
+      # comments. After two, mention @claude to request another look.
+      - name: Decide whether to review
+        id: scope
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          GH_TOKEN: ${{ github.token }}
+          COMMENTS: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments
+        run: |
+          if [ "$AUTHOR" = 'dependabot[bot]' ]; then
+            echo "Dependabot update. Tests only." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Match the Test workflow, including renames into docs.
+          if git diff --quiet --no-renames HEAD^1 HEAD -- . \
+            ':(exclude)docs/' ':(exclude)site/' ':(exclude)README.md' \
+            ':(exclude)CHANGELOG.md'
+          then
+            echo "Documentation or website only. Tests only." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          ids=$(gh api --paginate "$COMMENTS" --jq '.[] | select(.user.login == "claude[bot]") | .id')
+          reviews=$(printf '%s' "$ids" | grep -c . || true)
+          if [ "$reviews" -ge 2 ]; then
+            echo "Claude reached the two-review limit." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "review=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: astral-sh/setup-uv@v5
+        if: steps.scope.outputs.review == 'true'
         with:
           python-version: "3.12"
       - run: uv sync --group dev
+        if: steps.scope.outputs.review == 'true'
       - name: Split the diff by file
+        if: steps.scope.outputs.review == 'true'
         run: python3 .github/scripts/review_scope.py prepare HEAD^1
 
       - name: Run Claude Code Review
+        if: steps.scope.outputs.review == 'true'
         id: claude-review
         uses: anthropics/claude-code-action@v1
         env:
@@ -86,7 +90,7 @@ jobs:
             2. Read `.review/files.txt`. It lists every file to review, and
                `.review/diffs/<path>.diff` holds the diff of each. Read all of them,
                scripts, schemas and docs included. If a diff is longer than one Read
-               returns, read the rest with offset. Generated and sample files are in
+               returns, read the rest with offset. Binary, generated and sample files are in
                `.review/skipped.txt`. Open one only when you need it.
             3. For each changed code file, read the full current file, then ask:
                - Which input, state or order of events makes this crash or give wrong output?
@@ -122,6 +126,7 @@ jobs:
             --json-schema '{"type":"object","properties":{"files_read":{"type":"array","items":{"type":"string"}}},"required":["files_read"]}'
 
       - name: Check that every file was read
+        if: steps.scope.outputs.review == 'true'
         env:
           RESULT: ${{ steps.claude-review.outputs.structured_output }}
         run: printf '%s' "$RESULT" | python3 .github/scripts/review_scope.py check
