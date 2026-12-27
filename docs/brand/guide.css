@@ -63,7 +63,7 @@ footer .wrap { grid-template-columns:1fr; }
 .status,.dates { justify-content:space-between; }
 .status { font-size:12px; padding:0 12px 20px; position:relative; }
 .status i { width:28%; height:19px; background:#090909; border-radius:40px; position:absolute; left:36%}
-.device .line strong { font-size:30px; letter-spacing:-.04em; }
+.device .line strong { font-size:30px; }
 .sub,.device small,.date,.tabs { color:var(--sub); font-weight:500; font-size:13px; }
 .sub { margin-top:6px; }
 .meter { gap:4px; margin:10px 0 20px; }

@@ -21,6 +21,13 @@ h1, h2, h3 {
 h1 { font-weight: 680; }
 code, pre, .chip, .hex { font-family: "Source Code Pro", monospace; }
 
+/* Large titles in the iPhone previews on the homepage and in the guide. */
+.phone .title, .device .line strong {
+  font-family: Archivo, sans-serif;
+  font-weight: 680;
+  letter-spacing: -.015em;
+}
+
 /* On a 275-unit badge, allow 89 units of space and 137 for the lettering height. */
 .brand { display: flex; align-items: center; gap: calc(89em / 275); font-size: 38px; flex: none; }
 .brand img { display: block; width: 1em; height: 1em; }

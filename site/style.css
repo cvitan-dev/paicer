@@ -151,6 +151,7 @@ footer p:last-child { margin: 0; }
   background: var(--charcoal);
   color: var(--ivory);
   box-shadow: 0 0 0 2px #565655, 0 18px 36px #18272e24;
+  font-family: system-ui, sans-serif;
   font-size: 15px;
   font-weight: 600;
   line-height: 1.32;
@@ -161,7 +162,7 @@ footer p:last-child { margin: 0; }
 .status { position: relative; font-size: 12px; padding: 0 12px 20px; }
 .status::before { content: ""; position: absolute; left: 36%; width: 28%; height: 19px; border-radius: 40px; background: #090909; }
 .status span { width: 15px; height: 8px; border-radius: 2px; background: currentColor; outline: 1px solid; outline-offset: 1px; }
-.phone .title { font-size: 30px; letter-spacing: -.04em; }
+.phone .title { font-size: 30px; }
 .phone p, .phone small, .phone li span, .tabs { color: var(--stone); font-weight: 500; font-size: 13px; }
 .phone p { margin: 6px 0 10px; }
 .phone .progress { gap: 4px; margin-bottom: 20px; }

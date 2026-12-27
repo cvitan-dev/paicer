@@ -1,19 +1,20 @@
 import SwiftUI
 
 struct PaicerTitle: ViewModifier {
+    @Environment(\.legibilityWeight) private var legibilityWeight
     @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 34
 
-    static func font(size: CGFloat) -> CTFont {
+    static func font(size: CGFloat, legibilityWeight: LegibilityWeight?) -> CTFont {
         let descriptor = CTFontDescriptorCreateWithAttributes([
             kCTFontNameAttribute: "Archivo-SemiBold",
-            kCTFontVariationAttribute: [0x77676874: 680],  // OpenType wght
+            kCTFontVariationAttribute: [0x77676874: legibilityWeight == .bold ? 780 : 680],  // OpenType wght
         ] as CFDictionary)
         return CTFontCreateWithFontDescriptor(descriptor, size, nil)
     }
 
     func body(content: Content) -> some View {
         content
-            .font(Font(Self.font(size: size)))
+            .font(Font(Self.font(size: size, legibilityWeight: legibilityWeight)))
             .tracking(-0.015 * size)
             .accessibilityAddTraits(.isHeader)
     }

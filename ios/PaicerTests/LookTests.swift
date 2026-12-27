@@ -5,11 +5,13 @@ import XCTest
 
 final class LookTests: XCTestCase {
     @MainActor
-    func testLargeTitleLoadsArchivoAtWeight680() throws {
-        let font = PaicerTitle.font(size: 34)
-        XCTAssertEqual(CTFontCopyFamilyName(font) as String, "Archivo")
-        let axes = try XCTUnwrap(CTFontCopyVariation(font) as? [Int: Double])
-        XCTAssertEqual(axes[0x77676874], 680)
+    func testLargeTitleLoadsArchivoAndRespectsBoldText() throws {
+        for (weight, expected) in [(LegibilityWeight.regular, 680.0), (.bold, 780.0)] {
+            let font = PaicerTitle.font(size: 34, legibilityWeight: weight)
+            XCTAssertEqual(CTFontCopyFamilyName(font) as String, "Archivo")
+            let axes = try XCTUnwrap(CTFontCopyVariation(font) as? [Int: Double])
+            XCTAssertEqual(axes[0x77676874], expected)
+        }
     }
 
     func testOptionalWorkoutsCountWithoutChangingTheGoal() throws {

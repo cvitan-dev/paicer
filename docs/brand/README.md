@@ -19,7 +19,7 @@ Use burnt orange for the mark, deeper orange for buttons with white text, and oc
 
 The site and this guide share [type.css](../../site/type.css). Use Archivo for the page title (680), section headings (620), navigation (600), body text (400) and workout data. Set heading tracking to −0.015 em. Use Source Code Pro for commands.
 
-Use Archivo 680 only for the welcome headline and “Your week” in the iPhone app. Start at 34 pt with −0.015 em tracking, scale with Dynamic Type relative to largeTitle and let the text wrap naturally. Use native fonts everywhere else. Keep the [variable TTF and its license](../../ios/Paicer/Fonts/) together.
+Use Archivo 680 only for the welcome headline and “Your week” in the iPhone app. Start at 34 pt with −0.015 em tracking, scale with Dynamic Type relative to largeTitle and let the text wrap naturally. Increase the weight to 780 for Bold Text. Use native fonts everywhere else. Keep the [variable TTF and its license](../../ios/Paicer/Fonts/) together.
 
 Center the badge and wordmark vertically. For a 38 px badge, leave about 12 px of space before the 19 px tall wordmark. Scale both together. Use the SVG to preserve the spacing between letters.
 
