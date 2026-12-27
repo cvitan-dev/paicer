@@ -1,0 +1,30 @@
+@font-face {
+  font-family: Archivo;
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("fonts/source-code-pro.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+body { font: 17px/1.52 Archivo, sans-serif; }
+h1, h2, h3 {
+  font-weight: 620;
+  line-height: 1.06;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+h1 { font-weight: 680; }
+code, pre, .chip, .hex { font-family: "Source Code Pro", monospace; }
+
+/* On a 275-unit badge, allow 89 units of space and 137 for the lettering height. */
+.brand { display: flex; align-items: center; gap: calc(89em / 275); font-size: 38px; flex: none; }
+.brand img { display: block; width: 1em; height: 1em; }
+.brand .wordmark { width: auto; height: calc(137em / 275); }
+@media (max-width: 360px) {
+  .brand { font-size: 32px; }
+}

@@ -1,5 +1,24 @@
 import SwiftUI
 
+struct PaicerTitle: ViewModifier {
+    @ScaledMetric(relativeTo: .largeTitle) private var size: CGFloat = 34
+
+    static func font(size: CGFloat) -> CTFont {
+        let descriptor = CTFontDescriptorCreateWithAttributes([
+            kCTFontNameAttribute: "Archivo-SemiBold",
+            kCTFontVariationAttribute: [0x77676874: 680],  // OpenType wght
+        ] as CFDictionary)
+        return CTFontCreateWithFontDescriptor(descriptor, size, nil)
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .font(Font(Self.font(size: size)))
+            .tracking(-0.015 * size)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
 /// The colors of `docs/brand`, light and dark.
 extension Color {
     static let page = Color(light: 0xFAF8F2, dark: 0x151616)
